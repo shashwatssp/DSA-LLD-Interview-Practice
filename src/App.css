@@ -1,0 +1,542 @@
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent horizontal overflow */
+html, body, #root {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Button Base Styles */
+.btn {
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.btn-primary {
+  background-color: #2563eb;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-lg {
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 24px;
+}
+
+.btn-hint {
+  background-color: #eab308;
+  color: white;
+}
+
+.btn-hint:hover:not(:disabled) {
+  background-color: #ca8a04;
+}
+
+.btn-submit {
+  background-color: #2563eb;
+  color: white;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.btn-submit:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 16px;
+}
+
+/* Timer Popup Styles */
+.popup-container {
+  background-color: white;
+  border-radius: 8px;
+  padding: 24px;
+  margin: 16px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  max-width: 400px;
+  width: 100%;
+}
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.popup-icon-orange {
+  color: #f97316;
+}
+
+.popup-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.popup-message {
+  color: #374151;
+  margin-bottom: 16px;
+}
+
+/* Result Modal Styles */
+.result-modal {
+  background-color: white;
+  border-radius: 8px;
+  padding: 24px;
+  width: 100%;
+  max-width: 600px;
+  margin: 16px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.result-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.result-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.result-section {
+  margin-bottom: 8px;
+}
+
+.result-label {
+  color: #6b7280;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.result-score {
+  font-size: 36px;
+  font-weight: 700;
+  color: #2563eb;
+  margin: 0;
+}
+
+.result-verdict {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.verdict-strong-hire {
+  color: #16a34a;
+}
+
+.verdict-hire {
+  color: #2563eb;
+}
+
+.verdict-lean-hire {
+  color: #ca8a04;
+}
+
+.verdict-no-hire {
+  color: #dc2626;
+}
+
+.result-feedback {
+  background-color: #f9fafb;
+  padding: 16px;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Difficulty Selector Styles */
+.difficulty-container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #eff6ff, #e0e7ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  width: 100%;
+}
+
+.difficulty-card {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  padding: 32px;
+  width: 100%;
+}
+
+.difficulty-title {
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+  color: #1f2937;
+}
+
+.difficulty-subtitle {
+  text-align: center;
+  color: #6b7280;
+  margin-bottom: 32px;
+}
+
+.difficulty-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.difficulty-btn {
+  width: 100%;
+  padding: 24px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  color: white;
+}
+
+.difficulty-btn:hover {
+  transform: scale(1.05);
+}
+
+.difficulty-btn-hard {
+  background-color: #ef4444;
+}
+
+.difficulty-btn-hard:hover {
+  background-color: #dc2626;
+}
+
+.difficulty-btn-medium {
+  background-color: #eab308;
+}
+
+.difficulty-btn-medium:hover {
+  background-color: #ca8a04;
+}
+
+.difficulty-btn-easy {
+  background-color: #22c55e;
+}
+
+.difficulty-btn-easy:hover {
+  background-color: #16a34a;
+}
+
+.difficulty-btn-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.difficulty-btn-subtitle {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* Coding Interface Styles */
+.coding-interface {
+  min-height: 100vh;
+  background-color: #f9fafb;
+  width: 100%;
+}
+
+.coding-header {
+  background-color: white;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  width: 100%;
+}
+
+.coding-header-content {
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 100%;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6b7280;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.back-button:hover {
+  color: #1f2937;
+}
+
+.coding-header-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0;
+}
+
+.header-spacer {
+  width: 64px;
+}
+
+.coding-main {
+  margin: 0 auto;
+  padding: 16px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.coding-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+/* Problem Card Styles */
+.problem-card {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  padding: 24px;
+  height: fit-content;
+}
+
+.problem-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #1f2937;
+}
+
+.problem-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background-color: #dbeafe;
+  color: #1e40af;
+  border-radius: 9999px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.problem-description {
+  margin-bottom: 16px;
+}
+
+.problem-description p {
+  color: #374151;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+.problem-examples {
+  margin-bottom: 16px;
+}
+
+.examples-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.example-code {
+  background-color: #f9fafb;
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  margin-bottom: 8px;
+  overflow-x: auto;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.hint-section {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 16px;
+}
+
+.hint-box {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: #fef3c7;
+  border: 1px solid #fde047;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #78350f;
+  line-height: 1.5;
+}
+
+/* Solution Card Styles */
+.solution-card {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  padding: 24px;
+}
+
+.solution-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.code-textarea {
+  width: 100%;
+  height: 384px;
+  padding: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  resize: none;
+  transition: border-color 0.2s;
+}
+
+.code-textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.complexity-inputs {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  color: #374151;
+}
+
+.complexity-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.complexity-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .difficulty-title {
+    font-size: 24px;
+  }
+
+  .difficulty-btn-title {
+    font-size: 20px;
+  }
+
+  .coding-header-title {
+    font-size: 16px;
+  }
+
+  .problem-title {
+    font-size: 20px;
+  }
+
+  .result-score {
+    font-size: 28px;
+  }
+
+  .result-verdict {
+    font-size: 20px;
+  }
+  
+  .coding-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .difficulty-card {
+    padding: 24px 16px;
+  }
+
+  .problem-card,
+  .solution-card {
+    padding: 16px;
+  }
+
+  .coding-header-content {
+    padding: 8px 12px;
+  }
+}
