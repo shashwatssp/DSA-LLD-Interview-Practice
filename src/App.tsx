@@ -19,7 +19,7 @@ interface EvaluationResult {
 }
 
 // Gemini API Service
-const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY || 'AIzaSyDHW0RuArvEuv78uawD0N3b_GHb33ZDIIk';
+const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
 
 const callGeminiAPI = async (prompt: string): Promise<string> => {
   try {
